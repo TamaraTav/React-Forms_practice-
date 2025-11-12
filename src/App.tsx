@@ -14,6 +14,11 @@ function App() {
   });
   const regex = /^[ა-ჰ]+$/;
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const passwordMinLength = 8;
+  const hasUpperCase = /[A-Z]/;
+  const hasLowerCase = /[a-z]/;
+  const hasNumber = /[0-9]/;
+  const hasSpecialChar = /[!@#$%^&*(),.?":{}|<>]/;
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
@@ -52,6 +57,36 @@ function App() {
       setErrors({
         ...errors,
         email: "Please enter a valid email address",
+      });
+      return;
+    }
+
+    if (userInfo.password === "") {
+      setErrors({
+        ...errors,
+        password: "Password is required",
+      });
+      return;
+    }
+
+    if (userInfo.password.length < passwordMinLength) {
+      setErrors({
+        ...errors,
+        password: `Password must be at least ${passwordMinLength} characters`,
+      });
+      return;
+    }
+
+    if (
+      !hasUpperCase.test(userInfo.password) ||
+      !hasLowerCase.test(userInfo.password) ||
+      !hasNumber.test(userInfo.password) ||
+      !hasSpecialChar.test(userInfo.password)
+    ) {
+      setErrors({
+        ...errors,
+        password:
+          "Password must contain uppercase, lowercase,\nnumber and special character",
       });
       return;
     }
@@ -113,6 +148,11 @@ function App() {
           value={userInfo.password}
           onChange={handleChange}
         ></input>
+        {errors.password && (
+          <p style={{ color: "red", whiteSpace: "pre-line" }}>
+            {errors.password}
+          </p>
+        )}
         <button type="submit">Submit</button>
       </form>
     </>
