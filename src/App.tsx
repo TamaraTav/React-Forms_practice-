@@ -1,13 +1,26 @@
 import { useState } from "react";
 import "./App.css";
+
+interface UserInfo {
+  name: string;
+  email: string;
+  password: string;
+}
+
+interface FormErrors {
+  name: string;
+  email: string;
+  password: string;
+}
+
 function App() {
-  const [userInfo, setUserInfo] = useState({
+  const [userInfo, setUserInfo] = useState<UserInfo>({
     name: "",
     email: "",
     password: "",
   });
 
-  const [errors, setErrors] = useState({
+  const [errors, setErrors] = useState<FormErrors>({
     name: "",
     email: "",
     password: "",
